@@ -83,6 +83,15 @@ def test_trailing_comma_array():
     assert extract_json('{"items": [1, 2, 3,]}') == {"items": [1, 2, 3]}
 
 
+def test_repair_preserves_regex_quantifier():
+    assert extract_json(r'{"pattern": "\\w{2,}",}') == {"pattern": r"\w{2,}"}
+
+
+def test_repair_preserves_quoted_commas_in_prose():
+    raw = 'prefix {"note": "use \\"[1, ]\\"", // comment\n} suffix'
+    assert extract_json(raw) == {"note": 'use "[1, ]"'}
+
+
 def test_line_comment_slash():
     raw = '{\n  "a": 1, // 第一个\n  "b": 2\n}'
     assert extract_json(raw) == {"a": 1, "b": 2}

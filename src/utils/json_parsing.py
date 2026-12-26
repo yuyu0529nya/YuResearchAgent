@@ -37,8 +37,8 @@ class JSONExtractionError(ValueError):
 
 # ```json ... ``` 或 ``` ... ``` 围栏（惰性匹配，支持多个）
 _FENCE_RE = re.compile(r"```(?:json|JSON)?\s*(.*?)\s*```", re.DOTALL)
-# 尾随逗号：, 后紧跟 } 或 ]
-_TRAILING_COMMA_RE = re.compile(r",(\s*[}\]])")
+# 第 1 组原样保留完整字符串（含转义字符），只删除字符串外的尾随逗号。
+_TRAILING_COMMA_RE = re.compile(r'("(?:[^"\\\n]|\\.)*")|,(?=\s*[}\]])')
 
 # 用于区分"解析失败"与"解析出合法但 falsy 的值（如 null/false/0）"
 _MISS = object()
